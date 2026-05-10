@@ -1,4 +1,4 @@
-"""Local runner mirroring virtual_insurance_agent.ipynb (RAG + Together AI)."""
+"""Local runner mirroring virtual_insurance_agent.ipynb (RAG + Azure OpenAI chat)."""
 from __future__ import annotations
 
 import os
@@ -22,6 +22,18 @@ def ensure_sample_pdfs() -> None:
         subprocess.run([sys.executable, str(script)], check=True)
 
 
+def _azure_llm_configured() -> bool:
+    return all(
+        os.environ.get(k, "").strip()
+        for k in (
+            "AZURE_OPENAI_API_KEY",
+            "AZURE_OPENAI_ENDPOINT",
+            "AZURE_OPENAI_CHAT_DEPLOYMENT",
+            "OPENAI_API_VERSION",
+        )
+    )
+
+
 def main() -> None:
     load_dotenv(PROJECT_ROOT / ".env")
 
@@ -35,7 +47,7 @@ def main() -> None:
         SentenceTransformerEmbeddings,
     )
     from langchain_community.vectorstores import Chroma
-    from langchain_together import Together
+    from langchain_openai import AzureChatOpenAI
 
     loader = PyPDFDirectoryLoader(str(PDF_DIR))
     docs = loader.load()
@@ -61,22 +73,23 @@ def main() -> None:
         preview = doc.page_content[:280].replace("\n", " ")
         print(f"distance={dist:.3f} :: {preview}...")
 
-    api_key = os.environ.get("TOGETHER_API_KEY", "").strip()
-    if not api_key:
+    if not _azure_llm_configured():
         print(
-            "\nTOGETHER_API_KEY is not set. Copy .env.example to .env and add your key.\n"
+            "\nAzure OpenAI is not fully configured. Set these in .env:\n"
+            "  AZURE_OPENAI_API_KEY, AZURE_OPENAI_ENDPOINT, AZURE_OPENAI_CHAT_DEPLOYMENT, OPENAI_API_VERSION\n"
+            "See: https://learn.microsoft.com/azure/ai-services/openai/chatgpt-quickstart\n"
             "Retrieval-only demo completed successfully."
         )
         return
 
-    model = os.environ.get(
-        "TOGETHER_MODEL", "meta-llama/Meta-Llama-3-8B-Instruct-Lite"
-    )
-    llm = Together(
-        model=model,
-        max_tokens=256,
+    deployment = os.environ["AZURE_OPENAI_CHAT_DEPLOYMENT"].strip()
+    api_version = os.environ["OPENAI_API_VERSION"].strip()
+
+    llm = AzureChatOpenAI(
+        azure_deployment=deployment,
+        api_version=api_version,
         temperature=0.1,
-        top_k=1,
+        max_tokens=256,
     )
     retriever = db.as_retriever(similarity_score_threshold=0.6)
     prompt_template = """
@@ -100,7 +113,7 @@ If you don't have any context and are unsure of the answer, reply that you don't
         verbose=True,
     )
     query = "what is indemnity?"
-    print(f"\n--- RAG answer (model={model}) ---")
+    print(f"\n--- RAG answer (Azure deployment={deployment}) ---")
     response = chain({"query": query})
     print(response["result"])
 

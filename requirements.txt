@@ -5,7 +5,6 @@ langchain-core==0.2.21
 langchain-text-splitters==0.2.2
 langchain-experimental==0.0.62
 langchain-openai==0.1.17
-langchain-together==0.1.4
 openai>=1.35.15,<2
 chromadb==0.5.4
 # Chroma 0.5.x calls posthog.capture(distinct_id, event, props); posthog 6+ changed the API.

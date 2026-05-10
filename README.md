@@ -1,5 +1,5 @@
-# Virtual Insurance Agent using LangChain and Together AI
-This document outlines the implementation of a virtual insurance agent using LangChain and Together AI. The agent is designed to answer insurance-related questions based on a knowledge base derived from insurance exam documents.
+# Virtual Insurance Agent using LangChain and Azure OpenAI
+This document outlines the implementation of a virtual insurance agent using LangChain and **Azure OpenAI** for the chat model. The agent is designed to answer insurance-related questions based on a knowledge base derived from insurance exam documents.
 
 ## Setup and Dependencies:
 
@@ -7,14 +7,12 @@ Libraries:
 - **LangChain:** A framework for building and deploying language models. It provides tools for data loading, preprocessing, vector store creation, and chain building.
 - **LangChain-Experimental:** Offers experimental features and extensions for LangChain.
 - **LangChain-Community:** Provides community-contributed modules and integrations for LangChain.
-- **LangChain-OpenAI:** Enables integration with OpenAI's language models.
-- **OpenAI:** Provides access to OpenAI's API, including language models like GPT-3.
+- **LangChain-OpenAI:** Enables integration with OpenAI-compatible APIs, including **Azure OpenAI** chat deployments.
+- **OpenAI:** Python client used by LangChain for Azure OpenAI REST calls.
 - **ChromaDB:** A vector database for storing and querying embedded representations of data.
 - **PyPDFLoader:** A library for loading PDF documents.
 - **SentenceTransformers:** A library for generating sentence embeddings.
 - **Gradio:** A library for creating user interfaces for machine learning models.
-- **LangChain-Together:** Enables integration with Together AI's language models.
-- **Together AI:** A platform for running open-source language models.
 - **Purpose:**
 These libraries provide the necessary tools for building and deploying the virtual insurance agent, including data loading, preprocessing, vector store creation, chain building, and user interface development.
 
@@ -28,7 +26,7 @@ These libraries provide the necessary tools for building and deploying the virtu
 - Create a Chroma vector store to index the embedded representations of the document chunks.
 ## Building the Retrieval Augmented Generation (RAG) Chain:
 
-- Initialize a Together AI LLM using the Together library.
+- Initialize an **Azure OpenAI** chat model via LangChain's `AzureChatOpenAI` wrapper.
 - Create a retriever based on the Chroma database, filtering results based on a similarity score threshold.
 - Define a prompt template to guide the LLM in generating informative and concise answers.
 - Construct a RetrievalQA chain that combines the LLM, retriever, and prompt template to enable question answering based on the knowledge base.
@@ -48,5 +46,5 @@ Format the responses in Markdown for better readability.
 - **Develop a Data Pipeline and Training Framework:** Create a framework for continuously training the agent on new data and feedback.
 # Conclusion:
 
-This document provides a high-level overview of the implementation of a virtual insurance agent using LangChain and Together AI. The agent leverages a knowledge base built from insurance exam documents, enabling it to answer insurance-related questions effectively. The use of a RAG chain allows for accurate and context-aware responses, enhancing the user experience. This approach can be further extended to incorporate additional features and functionalities, making the virtual insurance agent a valuable tool for both individuals and insurance companies.
+This document provides a high-level overview of the implementation of a virtual insurance agent using LangChain and Azure OpenAI. The agent leverages a knowledge base built from insurance exam documents, enabling it to answer insurance-related questions effectively. The use of a RAG chain allows for accurate and context-aware responses, enhancing the user experience. This approach can be further extended to incorporate additional features and functionalities, making the virtual insurance agent a valuable tool for both individuals and insurance companies.
 
