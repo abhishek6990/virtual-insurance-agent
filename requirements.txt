@@ -1,0 +1,19 @@
+# Pinned for compatibility with the original LangChain 0.2 notebook APIs.
+langchain==0.2.9
+langchain-community==0.2.7
+langchain-core==0.2.21
+langchain-text-splitters==0.2.2
+langchain-experimental==0.0.62
+langchain-openai==0.1.17
+langchain-together==0.1.4
+openai>=1.35.15,<2
+chromadb==0.5.4
+# Chroma 0.5.x calls posthog.capture(distinct_id, event, props); posthog 6+ changed the API.
+posthog>=3.5.0,<6.0.0
+pypdf>=4.3.0
+sentence-transformers==3.0.1
+gradio==4.38.1
+python-dotenv>=1.0.1
+# ipykernel: run the .ipynb in Cursor/VS Code. Avoid the `jupyter` metapackage on Windows (very long paths under .venv).
+ipykernel>=6.29.0
+fpdf2>=2.7.9
